@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+    color: #18231e;
+    background-color: #fcfdfc;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Dedicated Devanagari typography for Marathi */
+  html[lang='mr'] body,
+  html[lang='mr'] input,
+  html[lang='mr'] select,
+  html[lang='mr'] textarea,
+  html[lang='mr'] button {
+    font-family: 'Noto Sans Devanagari', 'Mukta', 'Inter', system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  html[lang='mr'] h1,
+  html[lang='mr'] h2,
+  html[lang='mr'] h3,
+  html[lang='mr'] h4,
+  html[lang='mr'] h5,
+  html[lang='mr'] h6,
+  html[lang='mr'] .font-heading {
+    font-family: 'Noto Sans Devanagari', 'Mukta', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    letter-spacing: 0 !important;
+    line-height: 1.28;
+  }
+
+  /* Dedicated Kannada typography */
+  html[lang='kn'] body,
+  html[lang='kn'] h1,
+  html[lang='kn'] h2,
+  html[lang='kn'] h3,
+  html[lang='kn'] h4,
+  html[lang='kn'] h5,
+  html[lang='kn'] h6,
+  html[lang='kn'] .font-heading {
+    font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    background: rgba(252, 253, 252, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+  }
+
+  .medical-gradient-wash {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(209, 250, 229, 0.72) 0%, transparent 45%),
+      radial-gradient(circle at 86% 16%, rgba(254, 243, 199, 0.62) 0%, transparent 42%),
+      radial-gradient(circle at 55% 88%, rgba(204, 251, 241, 0.45) 0%, rgba(252, 253, 252, 1) 70%);
+  }
+
+  .navy-hero-gradient {
+    background: linear-gradient(135deg, #022C22 0%, #064E3B 55%, #047857 100%);
+  }
+
+  .gold-shimmer-badge {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+  }
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f6f9f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #a7f3d0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34d399;
+}
