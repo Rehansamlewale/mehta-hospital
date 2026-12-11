@@ -124,7 +124,7 @@ const facilityTabsByLang = {
       headline: 'Cashless TPA Desk, MJPJAY & Ayushman Bharat',
       description:
         'Quality healthcare should never be delayed by paperwork. Our dedicated insurance helpdesk assists families with pre-authorization and government health schemes.',
-      image: '/images/42-years-banner.png',
+      image: '/images/42-years-banner.jpg',
       highlights: [
         {
           title: 'MJPJAY (Mahatma Jyotirao Phule Jan Arogya Yojana)',
@@ -275,7 +275,7 @@ const facilityTabsByLang = {
       headline: 'कॅशलेस TPA डेस्क, MJPJAY आणि आयुष्मान भारत',
       description:
         'कागदपत्रांमुळे उपचारास विलंब होऊ नये म्हणून आमचे स्वतंत्र विमा मदत केंद्र कुटुंबांना सर्व मार्गदर्शन करते.',
-      image: '/images/42-years-banner.png',
+      image: '/images/42-years-banner.jpg',
       highlights: [
         {
           title: 'MJPJAY (महात्मा ज्योतिराव फुले जन आरोग्य योजना)',
@@ -426,7 +426,7 @@ const facilityTabsByLang = {
       headline: 'ಕ್ಯಾಶ್‌ಲೆಸ್ TPA ಕೇಂದ್ರ, MJPJAY ಮತ್ತು ಆಯುಷ್ಮಾನ್ ಭಾರತ್',
       description:
         'ದಾಖಲೆಗಳ ಕಾರಣದಿಂದ ಚಿಕಿತ್ಸೆಗೆ ವಿಳಂಬವಾಗದಂತೆ ನಮ್ಮ ವಿಶೇಷ ವಿಮಾ ಸಹಾಯ ಕೇಂದ್ರವು ಕುಟುಂಬಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ.',
-      image: '/images/42-years-banner.png',
+      image: '/images/42-years-banner.jpg',
       highlights: [
         {
           title: 'MJPJAY (ಮಹಾತ್ಮ ಜ್ಯೋತಿರಾವ್ ಫುಲೆ ಜನ ಆರೋಗ್ಯ ಯೋಜನೆ)',

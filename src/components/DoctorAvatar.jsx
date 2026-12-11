@@ -32,8 +32,9 @@ export default function DoctorAvatar({
       src={src}
       alt={name}
       loading="lazy"
+      decoding="async"
       onError={() => setHasError(true)}
-      className={`h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 ${className}`}
+      className={`h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-105 ${className}`}
     />
   );
 }

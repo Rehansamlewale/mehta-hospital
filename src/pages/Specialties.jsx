@@ -100,10 +100,10 @@ export default function Specialties({ onBookClick }) {
               {filtered.map((item, idx) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: (idx % 6) * 0.05 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.28, delay: (idx % 3) * 0.04 }}
                   whileHover={{ y: -6 }}
                   onClick={() => setActiveSpecId(item.id)}
                   className="group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:border-royal-200 hover:shadow-soft transition-all flex flex-col justify-between"
@@ -114,7 +114,8 @@ export default function Specialties({ onBookClick }) {
                         src={item.image}
                         alt={item.name}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 via-navy-900/10 to-transparent" />
                       <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3">

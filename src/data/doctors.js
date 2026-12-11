@@ -2,7 +2,7 @@ const baseDoctors = [
   {
     id: 'dr-ajit-mehta',
     departmentId: 'general-laparoscopic-surgery',
-    image: '/images/doctors/dr-ajit-mehta.png',
+    image: '/images/doctors/dr-ajit-mehta.jpg',
     isFeatured: true,
     en: {
       name: 'Dr. Ajit Mehta',
@@ -35,7 +35,7 @@ const baseDoctors = [
   {
     id: 'dr-tanmay-mehta',
     departmentId: 'ophthalmology-eye-surgery',
-    image: '/images/doctors/dr-tanmay-mehta.webp',
+    image: '/images/doctors/dr-tanmay-mehta.jpg',
     isFeatured: true,
     en: {
       name: 'Dr. Tanmay Mehta',

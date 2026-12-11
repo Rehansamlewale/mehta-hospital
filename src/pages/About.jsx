@@ -199,7 +199,7 @@ export default function About({ onBookClick }) {
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div className="overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-2 sm:p-2.5 shadow-soft border border-slate-100">
                 <img
-                  src="/images/42-years-banner.png"
+                  src="/images/42-years-banner.jpg"
                   alt={hospitalInfo.name}
                   className="w-full rounded-xl sm:rounded-2xl object-cover"
                 />

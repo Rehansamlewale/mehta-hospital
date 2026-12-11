@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import SplashScreen from './components/SplashScreen';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -48,16 +47,14 @@ export default function App() {
       <Navbar onBookClick={openBooking} />
 
       <div className="flex-1">
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home onBookClick={openBooking} />} />
-            <Route path="/about" element={<About onBookClick={openBooking} />} />
-            <Route path="/specialties" element={<Specialties onBookClick={openBooking} />} />
-            <Route path="/facilities" element={<Facilities onBookClick={openBooking} />} />
-            <Route path="/doctors" element={<Doctors onBookClick={openBooking} />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </AnimatePresence>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home onBookClick={openBooking} />} />
+          <Route path="/about" element={<About onBookClick={openBooking} />} />
+          <Route path="/specialties" element={<Specialties onBookClick={openBooking} />} />
+          <Route path="/facilities" element={<Facilities onBookClick={openBooking} />} />
+          <Route path="/doctors" element={<Doctors onBookClick={openBooking} />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </div>
 
       <Footer onBookClick={openBooking} />

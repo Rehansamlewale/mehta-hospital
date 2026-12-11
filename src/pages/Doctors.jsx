@@ -96,10 +96,10 @@ export default function Doctors({ onBookClick }) {
             {filteredDoctors.map((doc, idx) => (
               <motion.div
                 key={doc.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: (idx % 4) * 0.06 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.28, delay: (idx % 4) * 0.04 }}
                 whileHover={{ y: -6 }}
                 className="group overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:shadow-soft transition-all flex flex-col"
               >

@@ -27,18 +27,18 @@ import SpecialtyDrawer from '../components/SpecialtyDrawer';
 import PageTransition from '../components/PageTransition';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 26 },
+  hidden: { opacity: 0, y: 16 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.38, delay: Math.min(i * 0.04, 0.16), ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
 const cardSpring = {
   type: 'spring',
-  stiffness: 260,
-  damping: 22,
+  stiffness: 300,
+  damping: 24,
 };
 
 export default function Home({ onBookClick }) {
@@ -59,17 +59,14 @@ export default function Home({ onBookClick }) {
     <PageTransition>
       {/* 1. Split Hero Section */}
       <section className="relative overflow-hidden medical-gradient-wash pt-5 pb-8 sm:pt-12 sm:pb-14">
-        <motion.div
+        {/* Lightweight static ambient glow layers (GPU-friendly, zero scroll repaint) */}
+        <div
           aria-hidden="true"
-          animate={{ y: [0, -16, 0], scale: [1, 1.05, 1] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-royal-200/40 blur-3xl"
+          className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-royal-200/35 blur-3xl"
         />
-        <motion.div
+        <div
           aria-hidden="true"
-          animate={{ y: [0, 14, 0], scale: [1, 1.06, 1] }}
-          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute top-10 right-0 h-80 w-80 rounded-full bg-gold-200/40 blur-3xl"
+          className="pointer-events-none absolute top-10 right-0 h-80 w-80 rounded-full bg-gold-200/35 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
@@ -160,6 +157,8 @@ export default function Home({ onBookClick }) {
                 <img
                   src="/images/hero-hospital.jpg"
                   alt={hospitalInfo.name}
+                  decoding="async"
+                  fetchPriority="high"
                   className="h-52 sm:h-[430px] w-full rounded-xl sm:rounded-2xl object-cover"
                 />
                 <div className="absolute inset-x-2 sm:inset-x-2.5 bottom-2 sm:bottom-2.5 h-24 sm:h-36 rounded-b-xl sm:rounded-b-2xl bg-gradient-to-t from-navy-900/80 via-navy-900/30 to-transparent pointer-events-none" />
@@ -324,7 +323,8 @@ export default function Home({ onBookClick }) {
                       src={item.image}
                       alt={item.name}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-900/55 via-transparent to-transparent" />
                     <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 rounded-full bg-white/95 backdrop-blur px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
@@ -528,7 +528,7 @@ export default function Home({ onBookClick }) {
         </div>
 
         <div className="relative flex overflow-hidden">
-          <div className="flex animate-marquee gap-3 sm:gap-4 whitespace-nowrap py-2">
+          <div className="flex animate-marquee gap-3 sm:gap-4 whitespace-nowrap py-2 will-change-transform">
             {[...hospitalInfo.insurancePartners, ...hospitalInfo.insurancePartners].map(
               (partner, index) => (
                 <div
