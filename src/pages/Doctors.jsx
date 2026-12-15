@@ -93,15 +93,12 @@ export default function Doctors({ onBookClick }) {
       <section className="py-8 sm:py-14 bg-slate-surface">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-            {filteredDoctors.map((doc, idx) => (
+            {filteredDoctors.map((doc) => (
               <motion.div
                 key={doc.id}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{ duration: 0.28, delay: (idx % 4) * 0.04 }}
-                whileHover={{ y: -6 }}
-                className="group overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:shadow-soft transition-all flex flex-col"
+                whileHover={{ y: -5 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                className="group overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:shadow-soft transition-shadow flex flex-col [transform:translateZ(0)]"
               >
                 <div className="relative h-64 sm:h-auto sm:aspect-[3/4] overflow-hidden bg-slate-100">
                   <DoctorAvatar
@@ -111,13 +108,13 @@ export default function Doctors({ onBookClick }) {
                     department={doc.department}
                   />
                   <div className="absolute top-3 left-3">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-navy-800/85 backdrop-blur px-2.5 py-1 text-[10px] font-bold text-white">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-navy-800/95 px-2.5 py-1 text-[10px] font-bold text-white">
                       <Award className="h-3 w-3 text-teal-300" />
                       {doc.experience}
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-3 right-3">
-                    <span className="inline-block rounded-xl bg-white/95 backdrop-blur px-3 py-1 text-[10.5px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
+                    <span className="inline-block rounded-xl bg-white/95 px-3 py-1 text-[10.5px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
                       {doc.department}
                     </span>
                   </div>

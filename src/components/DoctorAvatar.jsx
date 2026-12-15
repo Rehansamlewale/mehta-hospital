@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Stethoscope } from 'lucide-react';
 
 export default function DoctorAvatar({
@@ -8,7 +8,18 @@ export default function DoctorAvatar({
   department = '',
   className = '',
 }) {
+  const imgRef = useRef(null);
   const [hasError, setHasError] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
 
   if (!src || hasError) {
     return (
@@ -29,12 +40,16 @@ export default function DoctorAvatar({
 
   return (
     <img
+      ref={imgRef}
       src={src}
       alt={name}
       loading="lazy"
       decoding="async"
+      onLoad={() => setLoaded(true)}
       onError={() => setHasError(true)}
-      className={`h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-105 ${className}`}
+      className={`h-full w-full object-cover object-top transition-[transform,opacity] duration-300 ease-out group-hover:scale-105 [backface-visibility:hidden] [transform:translateZ(0)] ${
+        loaded ? 'opacity-100' : 'opacity-0'
+      } ${className}`}
     />
   );
 }

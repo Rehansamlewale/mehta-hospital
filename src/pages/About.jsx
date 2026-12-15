@@ -12,6 +12,7 @@ import {
   CalendarCheck,
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import SmoothImage from '../components/SmoothImage';
 import SectionHeader from '../components/SectionHeader';
 import { getHospitalInfo } from '../data/hospitalInfo';
 import { useLanguage } from '../context/LanguageContext';
@@ -65,9 +66,10 @@ export default function About({ onBookClick }) {
 
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-2 sm:p-2.5 shadow-soft border border-slate-100">
-                <img
+                <SmoothImage
                   src="/images/hospital-lobby.jpg"
                   alt={hospitalInfo.name}
+                  eager
                   className="h-56 sm:h-[390px] w-full rounded-xl sm:rounded-2xl object-cover"
                 />
               </div>
@@ -198,19 +200,19 @@ export default function About({ onBookClick }) {
 
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div className="overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-2 sm:p-2.5 shadow-soft border border-slate-100">
-                <img
+                <SmoothImage
                   src="/images/42-years-banner.jpg"
                   alt={hospitalInfo.name}
                   className="w-full rounded-xl sm:rounded-2xl object-cover"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <img
+                <SmoothImage
                   src="/images/icu-ward.jpg"
                   alt="ICU Ward"
                   className="h-32 sm:h-40 w-full rounded-xl sm:rounded-2xl object-cover shadow-card"
                 />
-                <img
+                <SmoothImage
                   src="/images/hero-hospital.jpg"
                   alt="Hospital Exterior"
                   className="h-32 sm:h-40 w-full rounded-xl sm:rounded-2xl object-cover shadow-card"

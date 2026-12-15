@@ -4,6 +4,7 @@ import { Search, ArrowRight, Stethoscope } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import SectionHeader from '../components/SectionHeader';
 import IconMapper from '../components/IconMapper';
+import SmoothImage from '../components/SmoothImage';
 import SpecialtyDrawer from '../components/SpecialtyDrawer';
 import { getSpecialties, getSpecialtyCategories } from '../data/specialties';
 import { useLanguage } from '../context/LanguageContext';
@@ -97,29 +98,24 @@ export default function Specialties({ onBookClick }) {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {filtered.map((item, idx) => (
+              {filtered.map((item) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.08 }}
-                  transition={{ duration: 0.28, delay: (idx % 3) * 0.04 }}
-                  whileHover={{ y: -6 }}
+                  whileHover={{ y: -5 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 24 }}
                   onClick={() => setActiveSpecId(item.id)}
-                  className="group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:border-royal-200 hover:shadow-soft transition-all flex flex-col justify-between"
+                  className="group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:border-royal-200 hover:shadow-soft transition-shadow flex flex-col justify-between [transform:translateZ(0)]"
                 >
                   <div>
                     <div className="relative h-40 sm:h-48 w-full overflow-hidden bg-navy-50">
-                      <img
+                      <SmoothImage
                         src={item.image}
                         alt={item.name}
-                        loading="lazy"
-                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 via-navy-900/10 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 via-navy-900/10 to-transparent pointer-events-none" />
                       <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3">
-                        <span className="rounded-full bg-white/95 backdrop-blur px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
+                        <span className="rounded-full bg-white/95 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
                           {item.category}
                         </span>
                       </div>

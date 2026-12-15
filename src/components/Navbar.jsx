@@ -108,12 +108,12 @@ export default function Navbar({ onBookClick }) {
         </div>
       </div>
 
-      {/* Main Sticky Glassmorphic Navbar */}
+      {/* Main Sticky Navbar */}
       <nav
-        className={`glass-nav border-b transition-all duration-300 ${
+        className={`glass-nav border-b transition-shadow duration-200 py-2.5 sm:py-3 ${
           scrolled
-            ? 'border-slate-200/80 py-2 sm:py-2.5 shadow-soft'
-            : 'border-slate-100 py-2.5 sm:py-3.5'
+            ? 'border-slate-200/80 shadow-soft'
+            : 'border-slate-100'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-3.5 sm:px-6">
@@ -121,9 +121,8 @@ export default function Navbar({ onBookClick }) {
             <img
               src="/images/logo.png"
               alt={hospitalInfo.name}
-              className={`w-auto object-contain transition-all duration-300 ${
-                scrolled ? 'h-9 sm:h-11' : 'h-10 sm:h-12'
-              }`}
+              decoding="sync"
+              className="h-10 sm:h-11 w-auto object-contain [backface-visibility:hidden]"
             />
           </Link>
 

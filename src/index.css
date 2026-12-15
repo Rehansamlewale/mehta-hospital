@@ -53,17 +53,13 @@
 
 @layer utilities {
   .glass-nav {
-    background: rgba(252, 253, 252, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transform: translateZ(0);
+    background: rgba(252, 253, 252, 0.96);
+    border-bottom-color: rgba(226, 232, 240, 0.9);
   }
 
   .glass-card {
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.88);
   }
 
   .medical-gradient-wash {

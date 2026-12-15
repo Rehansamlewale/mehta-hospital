@@ -45,8 +45,7 @@ export default function SplashScreen({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            scale: 1.03,
-            transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.4, ease: 'easeOut' },
           }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#F7FBF9] to-[#FFFBF2] px-5 text-slate-800"
         >

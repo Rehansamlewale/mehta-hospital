@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CalendarCheck, Phone, CheckCircle2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import SmoothImage from '../components/SmoothImage';
 import SectionHeader from '../components/SectionHeader';
 import IconMapper from '../components/IconMapper';
 import { getFacilityTabs } from '../data/facilities';
@@ -103,9 +104,10 @@ export default function Facilities({ onBookClick }) {
 
                 <div className="lg:col-span-5">
                   <div className="overflow-hidden rounded-2xl border border-slate-100 shadow-card bg-slate-50">
-                    <img
+                    <SmoothImage
                       src={currentTab.image}
                       alt={currentTab.label}
+                      eager
                       className="h-48 sm:h-72 w-full object-cover"
                     />
                   </div>

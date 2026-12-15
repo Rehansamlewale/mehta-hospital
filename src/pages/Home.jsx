@@ -22,6 +22,7 @@ import { useLanguage } from '../context/LanguageContext';
 import AnimatedCounter from '../components/AnimatedCounter';
 import IconMapper from '../components/IconMapper';
 import DoctorAvatar from '../components/DoctorAvatar';
+import SmoothImage from '../components/SmoothImage';
 import SectionHeader from '../components/SectionHeader';
 import SpecialtyDrawer from '../components/SpecialtyDrawer';
 import PageTransition from '../components/PageTransition';
@@ -72,12 +73,7 @@ export default function Home({ onBookClick }) {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-8 lg:gap-10 lg:grid-cols-12">
             {/* Left Copy */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-6 space-y-4 sm:space-y-6"
-            >
+            <div className="lg:col-span-6 space-y-4 sm:space-y-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emergency-50 border border-emergency-200 px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10.5px] sm:text-xs font-bold text-emergency-600">
                   <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
@@ -144,20 +140,15 @@ export default function Home({ onBookClick }) {
                   {t('home.trustIntensivist')}
                 </span>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Right Visual + Integrated Readiness Bar */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-6 relative"
-            >
+            {/* Right Visual + Integrated Readiness Bar (zero scale/blur flicker) */}
+            <div className="lg:col-span-6 relative">
               <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-2 sm:p-2.5 shadow-soft border border-emerald-100/80">
-                <img
+                <SmoothImage
                   src="/images/hero-hospital.jpg"
                   alt={hospitalInfo.name}
-                  decoding="async"
+                  eager
                   fetchPriority="high"
                   className="h-52 sm:h-[430px] w-full rounded-xl sm:rounded-2xl object-cover"
                 />
@@ -172,12 +163,7 @@ export default function Home({ onBookClick }) {
                 </div>
 
                 {/* Integrated Live Readiness Bar */}
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35, duration: 0.5 }}
-                  className="mt-2.5 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 glass-card rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-soft"
-                >
+                <div className="mt-2.5 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 glass-card rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-soft">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-center gap-2.5 sm:gap-3">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-navy-800 text-gold-400 shrink-0">
@@ -205,9 +191,9 @@ export default function Home({ onBookClick }) {
                       {t('home.checkTrauma')}
                     </button>
                   </div>
-                </motion.div>
+                </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -304,30 +290,23 @@ export default function Home({ onBookClick }) {
           />
 
           <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {featuredSpecialties.map((item, i) => (
+            {featuredSpecialties.map((item) => (
               <motion.div
                 key={item.id}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -5 }}
                 transition={cardSpring}
                 onClick={() => setSelectedSpecId(item.id)}
-                className="group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:border-royal-200 hover:shadow-soft transition-all flex flex-col justify-between"
+                className="group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:border-royal-200 hover:shadow-soft transition-shadow flex flex-col justify-between [transform:translateZ(0)]"
               >
                 <div>
                   <div className="relative h-40 sm:h-44 w-full overflow-hidden bg-navy-50">
-                    <img
+                    <SmoothImage
                       src={item.image}
                       alt={item.name}
-                      loading="lazy"
-                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/55 via-transparent to-transparent" />
-                    <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 rounded-full bg-white/95 backdrop-blur px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/55 via-transparent to-transparent pointer-events-none" />
+                    <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 rounded-full bg-white/95 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
                       {item.category}
                     </span>
                     <div className="absolute bottom-2.5 left-3.5 sm:bottom-3 sm:left-4 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-white/95 text-royal-600 shadow-md group-hover:bg-royal-600 group-hover:text-white transition-colors">
@@ -367,15 +346,9 @@ export default function Home({ onBookClick }) {
       <section className="py-12 sm:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-6"
-            >
-              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-soft border border-slate-100">
-                <img
+            <div className="lg:col-span-6">
+              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-soft border border-slate-100 bg-slate-100">
+                <SmoothImage
                   src="/images/icu-ward.jpg"
                   alt={t('home.icuTitle')}
                   className="h-64 sm:h-[420px] w-full object-cover"
@@ -392,7 +365,7 @@ export default function Home({ onBookClick }) {
                   <ScanLine className="h-5 w-5 sm:h-6 sm:w-6 text-royal-600 shrink-0" />
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -448,17 +421,12 @@ export default function Home({ onBookClick }) {
           />
 
           <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-            {featuredDoctors.map((doc, idx) => (
+            {featuredDoctors.map((doc) => (
               <motion.div
                 key={doc.id}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={idx}
-                whileHover={{ y: -7 }}
+                whileHover={{ y: -6 }}
                 transition={cardSpring}
-                className="group overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:shadow-soft transition-all flex flex-col"
+                className="group overflow-hidden rounded-2xl bg-white shadow-card border border-slate-100 hover:shadow-soft transition-shadow flex flex-col [transform:translateZ(0)]"
               >
                 <div className="relative h-64 sm:h-auto sm:aspect-[3/4] overflow-hidden bg-slate-100">
                   <DoctorAvatar
@@ -468,7 +436,7 @@ export default function Home({ onBookClick }) {
                     department={doc.department}
                   />
                   <div className="absolute bottom-3 left-3 right-3">
-                    <span className="inline-block rounded-xl bg-white/90 backdrop-blur px-3 py-1 text-[10.5px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
+                    <span className="inline-block rounded-xl bg-white/95 px-3 py-1 text-[10.5px] sm:text-[11px] font-bold text-navy-800 shadow-sm">
                       {doc.department}
                     </span>
                   </div>
